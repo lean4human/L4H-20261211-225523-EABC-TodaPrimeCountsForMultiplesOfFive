@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225523-EABC-TodaPrimeCountsForMultiplesOfFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $m$ with $D_{20m}\\ne D_{20}$, does $t(5m)\\ge t(5)$ hold?",
+          "title": "Toda prime counts for multiples of five when the Bernoulli denominator changes",
+          "value": "This is the part of McKean’s lower bound for Toda prime counts that concerns multiples of five and a change in the Bernoulli denominator."
+        },
+        "zh": {
+          "statement": "对每个满足 $D_{20m}\\ne D_{20}$ 的正整数 $m$，是否都有 $t(5m)\\ge t(5)$？",
+          "title": "伯努利分母改变时五的倍数的 Toda 素数个数下界",
+          "value": "本题考察麦基恩提出的 Toda 素数个数下界在五的倍数且伯努利分母改变时是否成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen McKean"
+        ],
+        "locator": "Page eight, the paragraph immediately after Conjecture Five dot Six that singles out the case with five as the base in part two.",
+        "path": "README.md",
+        "prior_credit": "Stephen McKean singled out this case as one of two cases that together would resolve his conjecture that every positive integer has at least two Toda primes.",
+        "revision": "87fdbaced3ec4d348bb1e4baa8476397c7b8e232",
+        "sha256": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d"
+      },
+      "state": "preparing",
+      "target_digest": "1bf1b3f0a9fe39c8b1ecb9b68838aeab41a16ad51d8d1a9fa1d5a10103a78f20"
+    }
+  }
 }
