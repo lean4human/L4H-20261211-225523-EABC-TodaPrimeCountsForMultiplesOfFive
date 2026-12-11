@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The candidate range ends at four times the input plus one, which is included. The oddness test excludes two and neither count is called at zero.",
+      "clause": "toda-count",
+      "conclusion": "The filter yields the primes specified in the manuscript and counting its members produces the count used on both sides of the inequality.",
+      "definitions": "The filter uses primality, oddness, exact predecessor divisibility and coprimality with the resulting quotient. Its cardinality implements the count in Definition One dot One.",
+      "dependencies": "Mathlib supplies the finite range, filter and cardinality and the natural number primality, divisibility, quotient and coprimality predicates.",
+      "hypotheses": "An odd prime has a positive predecessor. Since the input is positive and divisibility is required, the quotient is exact and the predecessor is at most four times the input.",
+      "nonvacuity": "McKean's Table One lists three and eleven as the Toda primes of five, and the example on page eight lists three and twenty three for fifty five.",
+      "quantifiers": "The filter considers natural prime candidates for each positive input reached by the statement, covering every odd prime candidate for that input.",
+      "scope_and_credit": "Stephen McKean gives the Toda prime definition on page one. The filter realizes it on the positive inputs needed for his base five case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The calls are at indices at least twenty. The Bernoulli convention at index one therefore has no bearing on either denominator.",
+      "clause": "bernoulli-denominator",
+      "conclusion": "The denominator helper yields the two natural numbers tested for inequality in the statement.",
+      "definitions": "The denominator projection of the rational Bernoulli number is the positive denominator in reduced form specified in the manuscript and named in Proposition Five dot Three.",
+      "dependencies": "Mathlib supplies rational Bernoulli numbers and their reduced denominator projection. The source's denominator product describes the same positive even indices.",
+      "hypotheses": "The base index is twenty. Multiplying it by a positive integer keeps the index positive and even, so both applications satisfy the manuscript's domain.",
+      "nonvacuity": "The paper gives denominators three hundred thirty at index twenty and seven thousand five hundred ninety at index two hundred twenty.",
+      "quantifiers": "The manuscript specifies the denominator at each positive even index. Lean uses the function at twenty and at twenty times a positive multiplier, both in that domain.",
+      "scope_and_credit": "McKean's Proposition Five dot Three introduces the denominator notation on page seven. Notation Five dot Five on page eight identifies its prime product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded. At multiplier one the two denominators are identical, so the implication imposes no bound in that instance.",
+      "clause": "positive-multiplier-and-denominator-change",
+      "conclusion": "The two premises lead to a lower bound on the Toda prime count at the multiplied input.",
+      "definitions": "At base five, four times the base is twenty and four times the product is twenty times the multiplier. The reference parameter equals the denominator at twenty.",
+      "dependencies": "The premises use natural number order and inequality and the target's local Bernoulli denominator. They introduce no premise from Conjecture One dot Four.",
+      "hypotheses": "The target requires positivity and unequal denominators. The source's first part attaches its least index constraint to a different premise concerning denominator equality.",
+      "nonvacuity": "At multiplier eleven the indices are twenty and two hundred twenty, and the original paper explicitly reports distinct denominators.",
+      "quantifiers": "Every positive integer multiplier is in scope via a natural number binder and a strict positivity premise. Even multipliers and those with repeated factors remain in scope.",
+      "scope_and_credit": "The base five specialization is explicitly posed by McKean after part two on page eight. The multiplier remains free and positive as in the paper's counting context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order is weak and accommodates the equality case. Both count arguments are positive, and equal denominators fall outside the premise.",
+      "clause": "count-lower-bound",
+      "conclusion": "Placing the count at five on the left of less than or equal gives the paper's greater than or equal comparison for the multiplied input.",
+      "definitions": "Both sides are natural number cardinalities from the same Toda prime filter applied at five and at five times the multiplier.",
+      "dependencies": "The comparison uses natural number order on the two locally defined cardinalities and shares the Mathlib definitions just audited.",
+      "hypotheses": "The comparison is conditional on positivity and the denominator change. The reference denominator is determined by the fixed base.",
+      "nonvacuity": "For multiplier eleven the denominator changes and both counts equal two, exhibiting equality in the bound as the paper states.",
+      "quantifiers": "The same lower bound applies to every positive multiplier for which the denominator changes, with five as the fixed comparison input.",
+      "scope_and_credit": "McKean's comparison has base five here. The recorded refutation of the unrestricted second part uses base eleven and measures the count at eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ce0991909768bb7b3cb243e88e18a42137c3408527b7b041bb388c4a5e6fcd3",
+  "repository": "lean4human/L4H-20261211-225523-EABC-TodaPrimeCountsForMultiplesOfFive",
+  "reviewer_operation": "site-review-8QJsAd40QqS9clCieXdXJ_o8YHCRsdlCxXmjwYEOW88",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On page eight, McKean's sentence after Conjecture Five dot Six explicitly calls for the base five case of part two. Setting the base to five fixes the reference denominator at index twenty and the multiplied index at twenty times the positive multiplier. The denominator change and the weak count inequality are both present. Definition One dot One supplies odd primality, divisibility, coprimality and cardinality. Proposition Five dot Three and Notation Five dot Five identify the Bernoulli denominator. The least index requirement is attached to part one, and the other named base is a separate case. The supplied example at fifty five confirms the strict denominator change and the possibility of equality in the count.",
+  "source_digest": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d",
+  "target_id": "proposition"
+}

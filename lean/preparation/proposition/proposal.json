@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An odd prime $p$ is a Toda prime of a positive integer $n$ if $p-1\\mid 4n$ and $\\gcd\\!\\left(p,\\frac{4n}{p-1}\\right)=1$. Let $T(n)$ be the set of Toda primes of $n$ and write $t(n)=|T(n)|$.",
+      "id": "toda-count",
+      "lean_fragment": "let todaCount (n : ℕ) : ℕ :=\n    ((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive even integer $k$, let $D_k$ be the positive denominator of the Bernoulli number $B_k$ in lowest terms.",
+      "id": "bernoulli-denominator",
+      "lean_fragment": "let bernoulliDenominator (k : ℕ) : ℕ := (bernoulli k).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$ with $D_{20m}\\ne D_{20}$",
+      "id": "positive-multiplier-and-denominator-change",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n    bernoulliDenominator (20 * m) ≠ bernoulliDenominator 20 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $m$ with $D_{20m}\\ne D_{20}$, does $t(5m)\\ge t(5)$ hold?",
+      "id": "count-lower-bound",
+      "lean_fragment": "todaCount 5 ≤ todaCount (5 * m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87fdbaced3ec4d348bb1e4baa8476397c7b8e232",
+  "reading": {
+    "en": {
+      "contribution": "This target asks whether every positive multiple of five has at least as many Toda primes as five whenever the Bernoulli denominator at four times that multiple differs from the one at twenty.",
+      "credit": "Stephen McKean posed the base five case in the paragraph following Conjecture Five dot Six in his preprint Toda primes, dated 24 November 2025. His example with fifty five attains equality while the denominator changes.",
+      "motivation": "McKean singled out multiples of five because the case with base five and the case with base three would together resolve his conjecture that every positive integer has at least two Toda primes.",
+      "statement": "For every positive integer $m$ with $D_{20m}\\ne D_{20}$, does $t(5m)\\ge t(5)$ hold?",
+      "title": "Toda prime counts for multiples of five when the Bernoulli denominator changes"
+    },
+    "zh": {
+      "contribution": "本题将基数固定为五，量化所有正整数乘数。当四倍乘积处的伯努利数分母与第二十个伯努利数的分母不同时，考察乘积的 Toda 素数个数是否至少与五的一样多。",
+      "credit": "史蒂芬·麦基恩在二〇二五年十一月的《Toda primes》预印本中，于猜想五点六后的段落明确提出基数为五的情形，并给出乘积为五十五时分母改变且个数取等的实例。",
+      "motivation": "麦基恩在原文中指出，解决基数为三和基数为五的这两个情形，就能解决他提出的每个正整数至少有两个 Toda 素数的猜想。",
+      "statement": "对每个满足 $D_{20m}\\ne D_{20}$ 的正整数 $m$，是否都有 $t(5m)\\ge t(5)$？",
+      "title": "伯努利分母改变时五的倍数的 Toda 素数个数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225523-EABC-TodaPrimeCountsForMultiplesOfFive",
+  "review_scope": {
+    "boundary_cases": "A multiplier of zero is excluded by positivity. A multiplier of one has the reference denominator, so the antecedent is false. Other unchanged denominators also make the antecedent false. The bound permits equality of the two counts.",
+    "correspondence": {
+      "conclusion": "The Toda prime count at five times the multiplier is at least the count at five. Equality is allowed.",
+      "correspondence": "The Lean quantifier with a strict positivity premise represents all positive integer multipliers. The denominator definitions are applied at twenty times the multiplier and at twenty. The order on the two natural number cardinalities has the same direction as the source.",
+      "definitions": "Definition One dot One defines Toda primes by odd primality, divisibility of four times the input by the prime's predecessor, and coprimality with the quotient. The count is the set cardinality. Proposition Five dot Three names the Bernoulli denominator, which is the reduced positive rational denominator.",
+      "hypotheses": "The multiplier ranges over all positive integers. The denominator at twenty times the multiplier must differ from the denominator at twenty. At this fixed base the parameter for the reference denominator is determined by that denominator.",
+      "reviewer": "site-review-8QJsAd40QqS9clCieXdXJ_o8YHCRsdlCxXmjwYEOW88",
+      "scope": "The target captures the base five case singled out by the author in the second part. The first part's least index condition concerns its own denominator equality assertion. The base three case and the conjecture for all positive integers have separate scopes.",
+      "source_statement": "On page eight of the first arXiv version of Toda primes, Stephen McKean singles out the base five case of the second part of Conjecture Five dot Six."
+    },
+    "dependencies": "The target uses Mathlib for natural numbers, finite sets, primality, divisibility, coprimality and Bernoulli numbers. The definition and statement in McKean's paper supply the mathematical correspondence.",
+    "domains": "The multiplier is a positive integer. The inputs to the count are positive and both Bernoulli indices are positive and even. The first two mathematical definitions in the frozen manuscript use precisely these domains.",
+    "nonvacuity": "The original paper gives the multiplier eleven. The new denominator is seven thousand five hundred ninety and the reference denominator is three hundred thirty, while both Toda prime sets have two members.",
+    "preparer": "site-publication-87fdbaced3ec4d348bb1e4baa8476397c7b8e232",
+    "reviewer": "site-review-8QJsAd40QqS9clCieXdXJ_o8YHCRsdlCxXmjwYEOW88",
+    "source_sha256": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d",
+    "target_digest": "1bf1b3f0a9fe39c8b1ecb9b68838aeab41a16ad51d8d1a9fa1d5a10103a78f20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen McKean"
+    ],
+    "locator": "Page eight, the paragraph immediately after Conjecture Five dot Six that singles out the case with five as the base in part two.",
+    "path": "README.md",
+    "prior_credit": "Stephen McKean singled out this case as one of two cases that together would resolve his conjecture that every positive integer has at least two Toda primes.",
+    "revision": "87fdbaced3ec4d348bb1e4baa8476397c7b8e232",
+    "sha256": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d"
+  },
+  "source_digest": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d",
+  "sources": {
+    "README.md": {
+      "sha256": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let todaCount (n : ℕ) : ℕ :=\n    ((Finset.range (4 * n + 2)).filter fun p =>\n      p.Prime ∧ Odd p ∧ p - 1 ∣ 4 * n ∧ Nat.Coprime p (4 * n / (p - 1))).card\n  let bernoulliDenominator (k : ℕ) : ℕ := (bernoulli k).den\n  ∀ m : ℕ, 0 < m →\n    bernoulliDenominator (20 * m) ≠ bernoulliDenominator 20 →\n      todaCount 5 ≤ todaCount (5 * m)\n",
+    "state": "preparing",
+    "target_digest": "1bf1b3f0a9fe39c8b1ecb9b68838aeab41a16ad51d8d1a9fa1d5a10103a78f20"
+  },
+  "target_id": "proposition"
+}

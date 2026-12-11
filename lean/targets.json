@@ -24,6 +24,30 @@
           "value": "本题考察麦基恩提出的 Toda 素数个数下界在五的倍数且伯努利分母改变时是否成立。"
         }
       },
+      "review": {
+        "boundary_cases": "A multiplier of zero is excluded by positivity. A multiplier of one has the reference denominator, so the antecedent is false. Other unchanged denominators also make the antecedent false. The bound permits equality of the two counts.",
+        "correspondence": {
+          "conclusion": "The Toda prime count at five times the multiplier is at least the count at five. Equality is allowed.",
+          "correspondence": "The Lean quantifier with a strict positivity premise represents all positive integer multipliers. The denominator definitions are applied at twenty times the multiplier and at twenty. The order on the two natural number cardinalities has the same direction as the source.",
+          "definitions": "Definition One dot One defines Toda primes by odd primality, divisibility of four times the input by the prime's predecessor, and coprimality with the quotient. The count is the set cardinality. Proposition Five dot Three names the Bernoulli denominator, which is the reduced positive rational denominator.",
+          "hypotheses": "The multiplier ranges over all positive integers. The denominator at twenty times the multiplier must differ from the denominator at twenty. At this fixed base the parameter for the reference denominator is determined by that denominator.",
+          "reviewer": "site-review-8QJsAd40QqS9clCieXdXJ_o8YHCRsdlCxXmjwYEOW88",
+          "scope": "The target captures the base five case singled out by the author in the second part. The first part's least index condition concerns its own denominator equality assertion. The base three case and the conjecture for all positive integers have separate scopes.",
+          "source_statement": "On page eight of the first arXiv version of Toda primes, Stephen McKean singles out the base five case of the second part of Conjecture Five dot Six."
+        },
+        "dependencies": "The target uses Mathlib for natural numbers, finite sets, primality, divisibility, coprimality and Bernoulli numbers. The definition and statement in McKean's paper supply the mathematical correspondence.",
+        "domains": "The multiplier is a positive integer. The inputs to the count are positive and both Bernoulli indices are positive and even. The first two mathematical definitions in the frozen manuscript use precisely these domains.",
+        "evidence": {
+          "audit_sha256": "aee7e321e989c7e725f600ed5c2492a14f1031adc73932bf05b945aeecbfc6fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ce0991909768bb7b3cb243e88e18a42137c3408527b7b041bb388c4a5e6fcd3"
+        },
+        "nonvacuity": "The original paper gives the multiplier eleven. The new denominator is seven thousand five hundred ninety and the reference denominator is three hundred thirty, while both Toda prime sets have two members.",
+        "preparer": "site-publication-87fdbaced3ec4d348bb1e4baa8476397c7b8e232",
+        "reviewer": "site-review-8QJsAd40QqS9clCieXdXJ_o8YHCRsdlCxXmjwYEOW88",
+        "source_sha256": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d",
+        "target_digest": "1bf1b3f0a9fe39c8b1ecb9b68838aeab41a16ad51d8d1a9fa1d5a10103a78f20"
+      },
       "source": {
         "authors": [
           "Stephen McKean"
@@ -34,7 +58,7 @@
         "revision": "87fdbaced3ec4d348bb1e4baa8476397c7b8e232",
         "sha256": "cbbd3a36ad8c14e622b9a2aed550e66110af4c437c054f5974dda979bf04357d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bf1b3f0a9fe39c8b1ecb9b68838aeab41a16ad51d8d1a9fa1d5a10103a78f20"
     }
   }
